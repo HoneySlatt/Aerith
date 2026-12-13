@@ -265,9 +265,12 @@ Aerith's window under a test interface, measured against the rivals. Planned by
   the owner on 2026-12-13, after a review of how Aerith evolves: nothing told when the field
   moved, and the relay withholds from mpv, unseen, what it does not know.
 - **Delivers.**
-  - A scheduled CI job, weekly, that builds and tests Aerith against the newest mpv, FFmpeg,
-    Mesa and wayland-protocols of nixpkgs-unstable, and the newest stable Rust. It never blocks
-    `main`; a failure opens an issue that names the versions.
+  - CI's weekly run (`ci.yml`) made to tell, and to look ahead. Today it runs the pinned checks
+    only, and tells no one: it caught serde_json's advisories on 2026-12-08, and `main` stayed
+    red until 2026-12-13. A failure of the weekly run opens an issue. A job beside it builds and
+    tests Aerith against the newest mpv, FFmpeg, Mesa and wayland-protocols of nixpkgs-unstable,
+    and the newest stable Rust; it never blocks `main`, and its failure opens an issue that names
+    the versions.
   - A test that lists each global, and each version, the compositor offers and the relay does
     not pass on to mpv (`src/relay/host.rs` caps each version); run by that job against the fake
     compositor and in the testbed's log, so that a new protocol or version is a line to read,
