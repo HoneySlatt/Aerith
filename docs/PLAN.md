@@ -40,7 +40,8 @@ Every milestone ends with the definition of done in [`AGENTS.md`](../AGENTS.md#d
   moved from Umbriel to niri; an architecture audit of 2026-11-17 and the owner's decisions that
   day ([ADR-0026](adr/0026-stage-1-measured-on-niri-and-kwin-the-full-series-on-yuna.md),
   [ADR-0027](adr/0027-the-relay-passes-mpvs-colour-description-checked-under-kwin.md)) set the
-  order: M1.4d (robustness, and niri), M1.5a's sessions under KWin, the Windows exploration, M1.5b,
+  order: M1.4d (robustness, and niri), M1.4e (following the field, added by the owner on
+  2026-12-13), M1.5a's sessions under KWin, the Windows exploration, M1.5b,
   M1.5c, then M1.7 before the core calls the player. Next: M1.4d, on the owner's go.
 - **Rust toolchain**: keep 1.99.1 through Stage 1. Review the stable version at the stage's close
   and validate the upgrade on Linux and Windows in its own commit
@@ -57,6 +58,7 @@ Every milestone ends with the definition of done in [`AGENTS.md`](../AGENTS.md#d
 | [M1.4b](#m14b--inside-the-window-measured) | The floors measured inside the window; the plane's order and display sync decided | Done |
 | [M1.4c](#m14c--display-sync-by-the-displays-rate) | The cadence floor holds inside the window, display sync chosen by the display's rate | Done |
 | [M1.4d](#m14d--the-relays-robustness-and-niri) | A failure of the relay or of mpv is always reported, and the window holds under niri | Planned, next |
+| [M1.4e](#m14e--following-the-field) | A new release of mpv, FFmpeg, Mesa or Rust, or a protocol the relay does not pass, is seen without anyone looking | Planned, after M1.4d |
 | [M1.5a](#m15a--hdr-and-dolby-vision-through-the-relay) | HDR and Dolby Vision reach the display as mpv alone shows them | In progress: its sessions under KWin wait for M1.4d |
 | [M1.5w](#m15w--the-windows-exploration) | ADR-0003's hypothesis tried on Windows, by the owner | Planned |
 | [M1.5b](#m15b--passthrough) | The bitstream sent is the source's, and the cadence holds under it | Planned |
@@ -256,6 +258,29 @@ Aerith's window under a test interface, measured against the rivals. Planned by
 - **How to test.** `cargo test`; the testbed under niri, briefly, on the owner's go.
 - **Measured.** Under niri, provisional: the probe's verdict and time, scanout, the window's errors.
 
+### M1.4e — Following the field
+
+- **Goal.** What moves around Aerith is seen as it moves, so that a new feature of mpv, of
+  FFmpeg or of the compositors reaches Aerith, and a break reaches no one by surprise. Added by
+  the owner on 2026-12-13, after a review of how Aerith evolves: nothing told when the field
+  moved, and the relay withholds from mpv, unseen, what it does not know.
+- **Delivers.**
+  - A scheduled CI job, weekly, that builds and tests Aerith against the newest mpv, FFmpeg,
+    Mesa and wayland-protocols of nixpkgs-unstable, and the newest stable Rust. It never blocks
+    `main`; a failure opens an issue that names the versions.
+  - A test that lists each global, and each version, the compositor offers and the relay does
+    not pass on to mpv (`src/relay/host.rs` caps each version); run by that job against the fake
+    compositor and in the testbed's log, so that a new protocol or version is a line to read,
+    not a silence.
+  - A check of mpv's version at `Player::start`: below the lowest version the player supports,
+    the start fails with an error that names both.
+  - A rule in `AGENTS.md`: each stage's design session reads `survey.md` again and brings it up
+    to date, and its new findings go to the *Ideas*.
+- **Open, for the owner.** Whether the job also tests mpv's development branch, which adds an
+  input to the flake.
+- **Done when.** Each item with its test; the job run once by hand, its report read.
+- **How to test.** `cargo test`; the job started by hand in CI.
+
 ### M1.5 — HDR, Dolby Vision and passthrough on Linux
 
 Designed on 2026-11-14 ([ADR-0024](adr/0024-the-relay-passes-mpvs-colour-description.md),
@@ -352,7 +377,9 @@ on both tiers on Linux.
   over thousands of films.
 - **Delivers.** From the architecture audit of 2026-11-17: typed error kinds, mapped from mpv's
   fixed list of `file_error` values; a start position given with `open` (open, then seek, is a
-  race today); a query of what the device decodes; a watchdog on mpv, a deadline on the oldest
+  race today); a query of what the device decodes; the report's codecs, formats and colours
+  in Aerith's own types rather than mpv's names, so that the core and the interface bind to no
+  engine's vocabulary before Media3 and AVFoundation join (from the review of 2026-12-13); a watchdog on mpv, a deadline on the oldest
   unanswered command through the engine thread's `recv_timeout`, with no timer at rest; a bound on
   the blocking write to mpv; a soak test of thousands of opens and stops, its descriptors and
   threads constant.
