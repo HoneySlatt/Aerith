@@ -3,6 +3,11 @@
 The figures each milestone measured, with the machine, the versions and the date. The budgets they
 answer to are in the [quality bar](ROADMAP.md#budgets).
 
+The high tier changed machine on 2026-12-18 ([ROADMAP](ROADMAP.md#hardware)). Every figure below,
+from M1.1 to M1.5a, was taken on the one before it: a Ryzen 7 5800X and an RX 6900 XT class GPU,
+the monitor on DP-3. They stand as that machine's figures; the high tier's are taken again on the
+new one.
+
 ## M1.1 — The workspace and its checks
 
 Measured on 2026-11-11 on the high tier ([ROADMAP](ROADMAP.md#hardware)), Rust 1.99.1, cargo-deny

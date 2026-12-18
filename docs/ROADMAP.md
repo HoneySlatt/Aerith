@@ -57,7 +57,7 @@ starting points.
 
 | Tier | Machine | State |
 |---|---|---|
-| Desktop, high | The owner's desktop: 8 cores (Ryzen 7 5800X), an RX 6900 XT class GPU, 32 GB, 3840 × 2160 at 240 Hz, HDR monitor; niri since 2026-11-16 (Umbriel, on wlroots 0.20, before: M1.2 to M1.5a's figures), KWin 6.8 for HDR, Yuna once the owner uses it ([ADR-0026](adr/0026-stage-1-measured-on-niri-and-kwin-the-full-series-on-yuna.md)). The monitor can do VRR, which flickers; a fixed-rate or a VRR measure is taken as the owner sets the compositor for it | measurable |
+| Desktop, high | The owner's desktop since 2026-12-18: 8 cores (Ryzen 7 7800X3D), a Radeon RX 9070 XT (16 GB), 32 GB, 3840 × 2160 at 240 Hz on DP-2, HDR monitor. Before, from M1.1 to M1.5a's figures: a Ryzen 7 5800X, an RX 6900 XT class GPU, 32 GB, the same monitor on DP-3; those figures are to be taken again on the new machine. niri since 2026-11-16 (Umbriel, on wlroots 0.20, before: M1.2 to M1.5a's figures), KWin 6.8 for HDR, Yuna once the owner uses it ([ADR-0026](adr/0026-stage-1-measured-on-niri-and-kwin-the-full-series-on-yuna.md)). The monitor can do VRR, which flickers; a fixed-rate or a VRR measure is taken as the owner sets the compositor for it | measurable |
 | Desktop, lowest | The owner's HP Laptop 17-ca2xxx: AMD Athlon Silver 3050U (2 cores), integrated Vega, 4 GB on one channel; NixOS with niri (Yuna later), its panel at 60 Hz, no colour management; measured on mains power | measurable |
 | Phone, high | The owner's Pixel (model recorded with the first measure) | measurable |
 | Phone, lowest | The owner's mid-range Android phone (model recorded with the first measure) | measurable |

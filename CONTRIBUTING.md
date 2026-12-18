@@ -275,7 +275,7 @@ machine, copy a corpus made elsewhere instead.
 
 ```sh
 cargo run --release -p aerith-bench -- run mpv ~/.cache/aerith-bench/corpus/hdr10-2160p-hevc10-eac3.mkv \
-    --seconds 60 --display "DP-3 3840x2160@240"
+    --seconds 60 --display "DP-2 3840x2160@240"
 ```
 
 plays the clip for 60 seconds at most, fullscreen, and prints the path of its `result.json`, under
